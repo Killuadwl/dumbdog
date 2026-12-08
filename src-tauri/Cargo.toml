@@ -1,6 +1,6 @@
 [package]
 name = "dumbdog"
-version = "1.0.0-preview.11"
+version = "1.0.0-preview.12"
 description = "今天笨了吗？私人 Windows 大笨狗桌宠"
 authors = ["Kevin Hao"]
 edition = "2021"

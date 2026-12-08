@@ -331,6 +331,21 @@ pub fn try_save_settings(settings: &AppSettings) -> std::io::Result<()> {
 }
 
 #[cfg(windows)]
+pub fn windows_autostart_enabled() -> Result<bool, String> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_SZ};
+    let subkey: Vec<u16> = std::ffi::OsStr::new("Software\\Microsoft\\Windows\\CurrentVersion\\Run").encode_wide().chain(Some(0)).collect();
+    let name: Vec<u16> = std::ffi::OsStr::new("DumbDog").encode_wide().chain(Some(0)).collect();
+    let mut bytes = 0;
+    let status = unsafe { RegGetValueW(HKEY_CURRENT_USER, subkey.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ, std::ptr::null_mut(), std::ptr::null_mut(), &mut bytes) };
+    match status {
+        0 => Ok(bytes > 2),
+        2 | 3 => Ok(false),
+        _ => Err(format!("Failed to read startup setting: {status}")),
+    }
+}
+
+#[cfg(windows)]
 pub fn set_windows_autostart(enabled: bool) -> Result<(), String> {
     use std::ffi::OsStr;
     use std::os::windows::ffi::OsStrExt;

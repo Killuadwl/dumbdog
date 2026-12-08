@@ -866,7 +866,7 @@ fn set_update_banner_open(state: State<'_, AppState>, open: bool) {
 
 #[tauri::command]
 fn get_app_version() -> String {
-    "1.0.0-preview.11".to_string()
+    "1.0.0-preview.12".to_string()
 }
 
 #[tauri::command]
@@ -2269,6 +2269,10 @@ pub fn run() {
     }
 
     let mut initial_settings = load_settings();
+    #[cfg(windows)]
+    if let Ok(enabled) = config::windows_autostart_enabled() {
+        initial_settings.autostart = enabled;
+    }
     initial_settings.mcp_enabled = false;
     initial_settings.obs_enabled = false;
     initial_settings.obs_hide_pet = false;

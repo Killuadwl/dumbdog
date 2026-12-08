@@ -1,4 +1,9 @@
-!macro NSIS_HOOK_POSTINSTALL
-  ; Remove legacy <=v4.2 autostart registry value if present
-  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "KuroCatPet"
+; Own only this installation's startup entry. Never remove another app's values.
+!macro NSIS_HOOK_POSTUNINSTALL
+  Push $R9
+  ReadRegStr $R9 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DumbDog"
+  ${If} $R9 == '"$INSTDIR\${MAINBINARYNAME}.exe"'
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DumbDog"
+  ${EndIf}
+  Pop $R9
 !macroend
