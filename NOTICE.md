@@ -12,4 +12,4 @@ DumbDog 以独立仓库维护，角色渲染、行为调度、设置界面与产
 
 本仓库不包含私人录屏、聊天信息、真实键盘输入历史或个人运行配置。
 
-安装器模板改编自 Tauri CLI v2.12.6，相关 MIT 原文见 src-tauri/windows/TAURI-LICENSE-MIT.txt。
+安装器模板改编自 Tauri CLI v2.12.6，相关 MIT 原文见 app/src-tauri/windows/TAURI-LICENSE-MIT.txt。

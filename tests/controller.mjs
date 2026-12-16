@@ -1,5 +1,5 @@
 import fs from 'node:fs';import vm from 'node:vm';import {createRequire} from 'node:module';
-const req=createRequire(new URL('../package.json',import.meta.url));const ts=req('typescript');
+const req=createRequire(new URL('../app/package.json',import.meta.url));const ts=req('typescript');
 const source=fs.readFileSync('src/dumbDogRenderer.ts','utf8');
 const clips=fs.readFileSync('src/dogClips.ts','utf8').replace('export const DOG_CLIPS','const DOG_CLIPS');
 const part=source.slice(source.indexOf('type Pose='),source.indexOf('export class DumbDogRenderer')).replace(/^const urls=.*;\r?\n/m,'').replace('export class DogAnimationController','class DogAnimationController');
@@ -28,3 +28,34 @@ eq('keep-hover',custom.select(1500).pose,'hover');
 custom.key(1501);
 eq('keep-typing',custom.select(1502).pose,'typing');
 console.log('PASS custom timings and retained actions');
+
+const both = new C(0);
+both.configure(true,true,1,1,1,1,0);
+both.setTimes('kiss',[1000]);
+both.setTimes('jump',[100,150]);
+eq('waiting',both.select(59999).pose,'idle');
+eq('same-deadline',both.select(60000).pose,'kiss');
+eq('next-action',both.select(61000).pose,'jump');
+eq('settled',both.select(61250).pose,'idle');
+both.key(62000);
+both.hover(true,62010);
+eq('typing-before-hover',both.select(62219).pose,'typing');
+eq('hover-after-typing',both.select(62220).pose,'hover');
+both.clearActivity();
+eq('pause-clears-activity',both.select(62221).pose,'idle');
+
+const {createHash}=await import('node:crypto');
+const bundle=createHash('sha256');
+let count=0;
+for(const [pose,frames] of Object.entries(vm.runInContext('DOG_CLIPS',context))){
+  for(const {file,ms} of frames){
+    const path='src/assets/dumbdog/clips/'+pose+'/'+file;
+    const data=fs.readFileSync(path);
+    if(ms<=0 || data.toString('hex',0,8)!=='89504e470d0a1a0a')throw Error(path);
+    bundle.update(data);
+    count++;
+  }
+}
+// Hash the original PNG files in manifest order, including the idle image.
+if(bundle.digest('hex')!=='622a4226bb0c866cdde039e34f2cace0acd5947f41971f987decd8172294ebb6')throw Error('Unexpected built-in PNG change');
+console.log('PASS',Object.keys(checks).length,'state checks and',count,'PNG assets');
