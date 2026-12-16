@@ -743,7 +743,7 @@ dependencies = [
 
 [[package]]
 name = "dumbdog"
-version = "1.0.0-preview.12"
+version = "1.0.0-preview.13"
 dependencies = [
  "block2",
  "objc2",

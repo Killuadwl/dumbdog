@@ -866,7 +866,7 @@ fn set_update_banner_open(state: State<'_, AppState>, open: bool) {
 
 #[tauri::command]
 fn get_app_version() -> String {
-    "1.0.0-preview.12".to_string()
+    "1.0.0-preview.13".to_string()
 }
 
 #[tauri::command]
@@ -2488,6 +2488,7 @@ pub fn run() {
             get_settings,
             dumbdog_kiss,
             dumbdog_jump,
+            expressions::custom_expression,
             get_cats,
             get_game_active,
             get_mcp_config,
@@ -2726,3 +2727,5 @@ mod side_menu_layout_tests {
         assert!(parsed.click_through_locked, "clickThroughLocked must round-trip as true");
     }
 }
+
+mod expressions;
