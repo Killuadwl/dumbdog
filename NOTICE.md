@@ -1,5 +1,9 @@
 # 代码与素材说明
 
+**桌宠产品与交互设计：[@Killuadwl](https://github.com/Killuadwl)**
+
+大笨狗角色版权归「大笨狗之家」所有。感谢大笨狗之家创造了大笨狗，给大家带来开心～
+
 DumbDog 以独立仓库维护，角色渲染、行为调度、设置界面与产品交互在此项目中定制。
 
 底层部分代码复用自 KuroCat（https://github.com/qianyiai/kurocat），基线提交为 `5f9969f8355f9d81d2b6bd021f7266a57a217d67`。保留其 MIT License 与版权原文，见 LICENSE。独立仓库地址不改变已复用代码的许可要求。
