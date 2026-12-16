@@ -1,9 +1,9 @@
-import { DumbDogRenderer } from './dumbDogRenderer';
+import { BigDumbDogRenderer } from './bigDumbDogRenderer';
 import { resolveKeyByVk } from './keyboardLayout';
 import type { DogSettings } from './dogSettings';
 
 export class DogEngine {
-  private readonly dog = new DumbDogRenderer();
+  private readonly dog = new BigDumbDogRenderer();
   private readonly ctx: CanvasRenderingContext2D;
   private scale = 1;
   private privacy = false;

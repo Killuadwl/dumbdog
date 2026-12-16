@@ -17,11 +17,11 @@ pub fn setup_tray(app:&AppHandle,initial:&AppSettings)->tauri::Result<()> {
  let menu=Menu::with_items(app,&[&title,&settings,&kiss,&show,&through,&pause,&reset,&sep,&quit])?;
  let ct=through.clone();let pa=pause.clone();
  app.listen("kuro-settings",move|e|{if let Ok(s)=serde_json::from_str::<AppSettings>(e.payload()) {let _=ct.set_checked(s.click_through_locked);let _=pa.set_checked(s.listening_paused);}});
- TrayIconBuilder::with_id("dumbdog-tray").icon(Image::from_bytes(include_bytes!("../icons/tray-icon.png"))?)
+ TrayIconBuilder::with_id("bigdumbdog-tray").icon(Image::from_bytes(include_bytes!("../icons/tray-icon.png"))?)
   .tooltip("今天笨了吗？").menu(&menu).show_menu_on_left_click(true)
   .on_menu_event(|app,e|match e.id().as_ref(){
    "settings"=>{let a=app.clone();tauri::async_runtime::spawn(async move{let _=crate::open_context_menu(a).await;});},
-   "kiss"=>crate::dumbdog_kiss(app.clone()),
+   "kiss"=>crate::bigdumbdog_kiss(app.clone()),
    "show"=>crate::set_pet_visible(app,!crate::is_pet_visible(app)),
    "through"|"pause"=>{let mut s=app.state::<AppState>().settings.lock().unwrap().clone();
      if e.id().as_ref()=="through"{s.click_through_locked=!s.click_through_locked;}else{s.listening_paused=!s.listening_paused;}

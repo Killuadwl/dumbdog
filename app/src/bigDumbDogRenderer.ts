@@ -1,7 +1,7 @@
 import {customExpression} from './customExpression';
 import {DOG_CLIPS} from './dogClips';
 type Pose=keyof typeof DOG_CLIPS;
-const urls=import.meta.glob('./assets/dumbdog/clips/*/*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
+const urls=import.meta.glob('./assets/bigdumbdog/clips/*/*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 /** One monotonic clock; no intervals, accumulated effect queues or event histories. */
 export class DogAnimationController {
  private times: Partial<Record<Pose,number[]>>={};
@@ -57,13 +57,13 @@ export class DogAnimationController {
   return {pose:'idle',frame:0};
  }
 }
-export class DumbDogRenderer {
+export class BigDumbDogRenderer {
  readonly controller=new DogAnimationController();
  readonly ready:Promise<void>;
  private images={} as Record<Pose,CanvasImageSource[]>;private loaded=false;
  constructor(){
   const pending:Promise<void>[]=[];
-  for(const pose of Object.keys(DOG_CLIPS) as Pose[]){this.images[pose]=DOG_CLIPS[pose].map(f=>{const i=new Image();i.src=urls[`./assets/dumbdog/clips/${pose}/${f.file}`];pending.push(i.decode());return i;});}
+  for(const pose of Object.keys(DOG_CLIPS) as Pose[]){this.images[pose]=DOG_CLIPS[pose].map(f=>{const i=new Image();i.src=urls[`./assets/bigdumbdog/clips/${pose}/${f.file}`];pending.push(i.decode());return i;});}
   for(const pose of ['jump','kiss'] as const){
    pending.push(customExpression(pose).then(clip=>{
     if(!clip)return;

@@ -18,10 +18,10 @@ $env:CARGO_INCREMENTAL='0'
 npm run tauri:build -- --debug --no-bundle
 ```
 
-默认输出为 `app/src-tauri/target/debug/DumbDog.exe`。如设置了 CARGO_TARGET_DIR，输出位于该目录的 debug 子目录。把「我的表情」文件夹放到生成的 exe 旁边，再按[换图说明](换表情.md)验证。
+默认输出为 `app/src-tauri/target/debug/BigDumbDog.exe`。如设置了 CARGO_TARGET_DIR，输出位于该目录的 debug 子目录。把「我的表情」文件夹放到生成的 exe 旁边，再按[换图说明](换表情.md)验证。
 
 ## 安装包与便携包
 
 使用 `npm run tauri:build -- --bundles nsis --target x86_64-pc-windows-msvc` 构建 NSIS 安装包。安装和卸载仍需在干净环境验收。
 
-便携 ZIP 应包含 exe、换图说明、我的表情文件夹、微软 WebView2 在线安装器、代码许可和素材声明。用户配置保存在 %APPDATA%/DumbDog，打包前排除个人素材和运行配置。
+便携 ZIP 应包含 exe、换图说明、我的表情文件夹、微软 WebView2 在线安装器、代码许可和素材声明。用户配置保存在 %APPDATA%/BigDumbDog，打包前排除个人素材和运行配置。

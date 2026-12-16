@@ -12,8 +12,8 @@ function apply(s:DogSettings){settings=s;engine.apply(s);}
 type Input={kind:string;vk?:number};
 async function start(){
  cleanup.push(await listen<DogSettings>('kuro-settings',e=>apply(e.payload)));
- cleanup.push(await listen('dumbdog-kiss',()=>engine.kissDog()));
- cleanup.push(await listen('dumbdog-jump',()=>engine.jumpDog()));
+ cleanup.push(await listen('bigdumbdog-kiss',()=>engine.kissDog()));
+ cleanup.push(await listen('bigdumbdog-jump',()=>engine.jumpDog()));
  cleanup.push(await listen<{relX:number;relY:number;insideWindow:boolean}>('kuro-cursor',e=>{
   engine.dogCursor(e.payload.relX,e.payload.relY,e.payload.insideWindow&&!dragging&&!settings?.listeningPaused);
  }));

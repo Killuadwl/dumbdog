@@ -223,7 +223,7 @@ pub fn app_data_dir() -> PathBuf {
         let base = std::env::var("APPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(|_| PathBuf::from("."));
-        base.join("DumbDog")
+        base.join("BigDumbDog")
     }
 }
 
@@ -272,7 +272,7 @@ pub fn windows_autostart_enabled() -> Result<bool, String> {
     use std::os::windows::ffi::OsStrExt;
     use windows_sys::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_SZ};
     let subkey: Vec<u16> = std::ffi::OsStr::new("Software\\Microsoft\\Windows\\CurrentVersion\\Run").encode_wide().chain(Some(0)).collect();
-    let name: Vec<u16> = std::ffi::OsStr::new("DumbDog").encode_wide().chain(Some(0)).collect();
+    let name: Vec<u16> = std::ffi::OsStr::new("BigDumbDog").encode_wide().chain(Some(0)).collect();
     let mut bytes = 0;
     let status = unsafe { RegGetValueW(HKEY_CURRENT_USER, subkey.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ, std::ptr::null_mut(), std::ptr::null_mut(), &mut bytes) };
     match status {
@@ -299,7 +299,7 @@ pub fn set_windows_autostart(enabled: bool) -> Result<(), String> {
     }
 
     let subkey = to_wide("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
-    let value_name = to_wide("DumbDog");
+    let value_name = to_wide("BigDumbDog");
 
     unsafe {
         let mut hkey: HKEY = std::ptr::null_mut();
@@ -314,7 +314,7 @@ pub fn set_windows_autostart(enabled: bool) -> Result<(), String> {
             return Err(format!("RegOpenKeyExW failed with code {}", status));
         }
 
-        // This private app owns only its DumbDog startup value.
+        // This private app owns only its BigDumbDog startup value.
 
         let result = if enabled {
             let exe = std::env::current_exe()

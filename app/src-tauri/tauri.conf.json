@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "今天笨了吗？",
-  "version": "1.0.0-preview.13",
-  "identifier": "private.dumbdog.pet",
+  "version": "1.0.0-preview.14",
+  "identifier": "private.bigdumbdog.pet",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -36,7 +36,7 @@
     "targets": [
       "nsis"
     ],
-    "publisher": "DumbDog",
+    "publisher": "BigDumbDog",
     "shortDescription": "你们的大笨狗桌宠",
     "icon": [
       "icons/32x32.png",

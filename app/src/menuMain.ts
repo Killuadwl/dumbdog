@@ -35,8 +35,8 @@ for(const key of intervals)document.querySelector<HTMLInputElement>(`#${key}`)!.
  if(value===settings[key])return;
  void save({[key]:value});
 });
-document.querySelector('#kiss')!.addEventListener('click',()=>void invoke('dumbdog_kiss'));
-document.querySelector('#jump')!.addEventListener('click',()=>void invoke('dumbdog_jump'));
+document.querySelector('#kiss')!.addEventListener('click',()=>void invoke('bigdumbdog_kiss'));
+document.querySelector('#jump')!.addEventListener('click',()=>void invoke('bigdumbdog_jump'));
 document.querySelector('#reset')!.addEventListener('click',()=>void invoke('reset_position'));
 document.querySelector('#quit')!.addEventListener('click',()=>void invoke('quit_app'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')void invoke('close_context_menu');});

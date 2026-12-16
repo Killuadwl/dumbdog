@@ -173,10 +173,10 @@ fn get_settings(state: State<'_, AppState>) -> AppSettings {
 
 
 #[tauri::command]
-fn dumbdog_kiss(app:AppHandle){let _=app.emit("dumbdog-kiss",());}
+fn bigdumbdog_kiss(app:AppHandle){let _=app.emit("bigdumbdog-kiss",());}
 
 #[tauri::command]
-fn dumbdog_jump(app:AppHandle){let _=app.emit("dumbdog-jump",());}
+fn bigdumbdog_jump(app:AppHandle){let _=app.emit("bigdumbdog-jump",());}
 
 #[tauri::command]
 fn update_settings(app: AppHandle, state: State<'_, AppState>, mut patch: AppSettings) -> AppSettings {
@@ -854,7 +854,7 @@ pub fn win_gentle_reassert_topmost(win: &tauri::WebviewWindow) {
 }
 
 fn is_over_interactive_silhouette(rx: f64, ry: f64, is_108: bool) -> (bool, bool) {
-    // Same scene transform as DumbDogRenderer, rather than the old centered cat oval.
+    // Same scene transform as BigDumbDogRenderer, rather than the old centered cat oval.
     let (w,h) = if is_108 {(540.0,456.0)} else {(420.0,420.0)};
     let x=rx*w/1.75;
     let y=ry*h/1.75;
@@ -1222,8 +1222,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             get_settings,
-            dumbdog_kiss,
-            dumbdog_jump,
+            bigdumbdog_kiss,
+            bigdumbdog_jump,
             expressions::custom_expression,
             update_settings,
             open_context_menu,
@@ -1235,7 +1235,7 @@ pub fn run() {
             quit_app,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running DumbDog");
+        .expect("error while running BigDumbDog");
 }
 
 #[cfg(all(test, windows))]

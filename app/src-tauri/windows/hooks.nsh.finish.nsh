@@ -43,9 +43,9 @@ Function DogFinishLeave
   ${EndIf}
   ${NSD_GetState} $DogAutostartChoice $DogChoiceState
   ${If} $DogChoiceState = ${BST_CHECKED}
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DumbDog" '"$INSTDIR\${MAINBINARYNAME}.exe"'
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "BigDumbDog" '"$INSTDIR\${MAINBINARYNAME}.exe"'
   ${Else}
-    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DumbDog"
+    DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "BigDumbDog"
   ${EndIf}
   ${NSD_GetState} $DogRunChoice $DogChoiceState
   ${If} $DogChoiceState = ${BST_CHECKED}

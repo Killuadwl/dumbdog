@@ -1,5 +1,5 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 
 fn main() {
-    kuro_cat_pet_lib::run();
+    bigdumbdog_lib::run();
 }

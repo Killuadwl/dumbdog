@@ -432,7 +432,7 @@ Var AppStartMenuFolder
 ;
 ; Don't auto jump to finish page after installation page,
 ; because the installation page has useful info that can be used debug any issues with the installer.
-; DumbDog completion preferences: desktop shortcut and opt-in autostart.
+; BigDumbDog completion preferences: desktop shortcut and opt-in autostart.
 !include "{{installer_hooks}}.finish.nsh"
 
 Function RunMainBinary

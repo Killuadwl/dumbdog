@@ -1,12 +1,12 @@
 <div align="center">
 
-# 今天笨了吗？ · DumbDog
+# 今天笨了吗？ · BigDumbDog
 
 <img src="docs/character.gif" width="160" alt="蹦蹦跳跳的大笨狗">
 
 你敲键盘，它陪你赶工。鼠标凑过去，它也会凑过来。
 
-**[下载 Windows 便携版 · 预览 13 R2](https://github.com/Killuadwl/dumbdog/releases/download/v1.0.0-preview.13/DumbDog-1.0.0-preview.13-portable-r2.zip)**　·　[换表情教程](docs/换表情.md)　·　[历史版本](https://github.com/Killuadwl/dumbdog/releases)
+**[下载 Windows 便携版 · 预览 14](https://github.com/Killuadwl/bigdumbdog/releases/download/v1.0.0-preview.14/BigDumbDog-1.0.0-preview.14-portable.zip)**　·　[换表情教程](docs/换表情.md)　·　[历史版本](https://github.com/Killuadwl/bigdumbdog/releases)
 
 </div>
 
@@ -41,6 +41,6 @@
 
 桌宠使用 Tauri v2、Rust、TypeScript 和 Canvas 2D。键鼠事件在本机驱动互动，可以随时暂停监听。换图无需账号，也无需上传素材。
 
-源码在 [app](app/)，测试在 [tests](tests/)。当前源码已整理，下载链接仍为此前发布的预览 13 R2。Windows 10、跨电脑兼容性及两小时稳定性仍待验证。
+源码在 [app](app/)，测试在 [tests](tests/)。Windows 10、跨电脑兼容性及两小时稳定性仍待验证。
 
 [构建说明](docs/BUILD.md) · [测试记录](docs/VALIDATION.md) · [代码与素材说明](NOTICE.md) · [MIT 许可](LICENSE)
